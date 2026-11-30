@@ -120,12 +120,15 @@
                     <div class="flex items-center space-x-2">
                         <span class="text-xs font-semibold text-slate-400 uppercase tracking-wide">Target Dialect</span>
                         <select id="target-lang-select" class="bg-slate-800 hover:bg-slate-750 text-indigo-300 text-xs font-semibold border border-slate-700 rounded-lg px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer">
+                            <option value="indic_assamese" selected>Assamese (IndicNECorp 1.0)</option>
+                            <option value="indic_khasi">Khasi (IndicNECorp 1.0)</option>
+                            <option value="indic_manipuri">Manipuri (IndicNECorp 1.0)</option>
+                            <option value="indic_mizo">Mizo (IndicNECorp 1.0)</option>
                             <option value="karbi">Karbi (Category II)</option>
                             <option value="nagamese">Nagamese (Category II)</option>
                             <option value="kokborok">Kokborok (Category II)</option>
                             <option value="bodo">Bodo (Category II)</option>
                             <option value="tagin">Tagin (Category II)</option>
-                            <option value="mizo">Mizo (Category I)</option>
                         </select>
                     </div>
                 </div>
@@ -274,12 +277,15 @@
                 </div>
                 <div class="flex items-center space-x-2">
                     <select id="train-lang-select" class="bg-slate-800 text-slate-200 text-xs rounded-lg px-3 py-2 border border-slate-700 focus:outline-none">
+                        <option value="indic_assamese" selected>Assamese (IndicNECorp 1.0)</option>
+                        <option value="indic_khasi">Khasi (IndicNECorp 1.0)</option>
+                        <option value="indic_manipuri">Manipuri (IndicNECorp 1.0)</option>
+                        <option value="indic_mizo">Mizo (IndicNECorp 1.0)</option>
+                        <option value="karbi">Karbi (Category II)</option>
                         <option value="nagamese">Nagamese (Category II)</option>
                         <option value="kokborok">Kokborok (Category II)</option>
                         <option value="bodo">Bodo (Category II)</option>
                         <option value="tagin">Tagin (Category II)</option>
-                        <option value="karbi">Karbi (Category II)</option>
-                        <option value="mizo">Mizo (Category I)</option>
                     </select>
                     <button id="start-train-btn" class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow transition-all flex items-center gap-1.5">
                         <i class="fa-solid fa-play text-[10px]"></i>
@@ -298,7 +304,11 @@
     <!-- Interactive Script -->
     <script>
         const samplePhrases = {
-            'karbi': 'However, Limbani’s long-time coach Digvijay Singh Rathwa says he never had a natural in-swinger and had to work to master it last year.',
+            'indic_assamese': 'Similarly there is a great need for value addition of soil .',
+            'indic_khasi': 'Behold , therefore I will bring strangers upon thee , the terrible of the nations .',
+            'indic_manipuri': 'the energy portal attempts to give information on the above aspects with inspiring stories .',
+            'indic_mizo': 'Now therefore , my son , obey my voice . Arise , flee to Laban , my brother , in Haran .',
+            'karbi': 'However, Limbani’s long-time coach Digvijay Singh Rathwa says he never had a natural in-swinger.',
             'nagamese': 'The Indian independence movement was a significant period in Indian history, marked by a fervent desire for freedom from British rule.',
             'kokborok': 'These are the names of the sons of Israel who went to Egypt with Jacob, each with his family:',
             'bodo': 'The Indian independence movement was a significant period in Indian history.',

@@ -5,6 +5,10 @@ import pandas as pd
 from src.preprocessor import preprocess_text, extract_features
 
 LANG_MAP = {
+    'indic_assamese': {'name': 'Assamese (IndicNE)', 'dir': 'English-Assamese', 'parallel_dir': 'Parallel', 'prefix': 'en-as', 'tgt_ext': 'as', 'category': 'IndicNECorp 1.0'},
+    'indic_khasi': {'name': 'Khasi (IndicNE)', 'dir': 'English-Khasi', 'parallel_dir': 'parallel', 'prefix': 'en-kha', 'tgt_ext': 'kha', 'category': 'IndicNECorp 1.0'},
+    'indic_manipuri': {'name': 'Manipuri (IndicNE)', 'dir': 'English-Manipuri', 'parallel_dir': 'parallel', 'prefix': 'en-mni', 'tgt_ext': 'mni', 'category': 'IndicNECorp 1.0'},
+    'indic_mizo': {'name': 'Mizo (IndicNE)', 'dir': 'English-Mizo', 'parallel_dir': 'parallel', 'prefix': 'en-lus', 'tgt_ext': 'lus', 'category': 'IndicNECorp 1.0'},
     'karbi': {'name': 'Karbi', 'file': 'Category II/English - Karbi Training Data 2026.xlsx', 'category': 'II'},
     'kokborok': {'name': 'Kokborok', 'file': 'Category II/English-Kokborok Training Data 2026.xlsx', 'category': 'II'},
     'tagin': {'name': 'Tagin', 'file': 'Category II/English-Tagin Training Data 2026.xlsx', 'category': 'II'},
@@ -18,11 +22,40 @@ LANG_MAP = {
     'assamese': {'name': 'Assamese', 'file': 'Category I/English-Assamese Training Data 2026.csv', 'category': 'I'}
 }
 
+def load_indicne_split(lang_key, split='train', max_samples=None, lowercase=False):
+    if lang_key not in LANG_MAP or 'prefix' not in LANG_MAP[lang_key]:
+        raise ValueError(f"IndicNE language key '{lang_key}' not found.")
+    info = LANG_MAP[lang_key]
+    base_dir = "IndicNECorp1.0"
+    folder = os.path.join(base_dir, info['dir'], info['parallel_dir'])
+    en_file = os.path.join(folder, f"{info['prefix']}-{split}-en.txt")
+    tgt_file = os.path.join(folder, f"{info['prefix']}-{split}-{info['tgt_ext']}.txt")
+
+    if not os.path.exists(en_file) or not os.path.exists(tgt_file):
+        raise FileNotFoundError(f"Missing split files: {en_file} or {tgt_file}")
+
+    pairs = []
+    with open(en_file, 'r', encoding='utf-8') as fe, open(tgt_file, 'r', encoding='utf-8') as ft:
+        for le, lt in zip(fe, ft):
+            src = preprocess_text(le, lowercase=lowercase)
+            tgt = preprocess_text(lt, lowercase=lowercase)
+            if len(src) >= 2 and len(tgt) >= 2:
+                src_words = src.split()
+                tgt_words = tgt.split()
+                if 1 <= len(src_words) <= 50 and 1 <= len(tgt_words) <= 50:
+                    pairs.append((src, tgt))
+            if max_samples and len(pairs) >= max_samples:
+                break
+    return pairs
+
 def load_language_pair(lang_key, max_samples=1500, lowercase=False):
     if lang_key not in LANG_MAP:
         raise ValueError(f"Language key '{lang_key}' not found in registry.")
     
     info = LANG_MAP[lang_key]
+    if 'prefix' in info:
+        return load_indicne_split(lang_key, split='train', max_samples=max_samples, lowercase=lowercase)
+
     filepath = info['file']
     if not os.path.exists(filepath):
         filepath = filepath.replace('/', '\\')
@@ -116,6 +149,6 @@ def get_available_languages():
     return [{
         'key': k,
         'name': v['name'],
-        'category': v['category'],
-        'file': v['file']
+        'category': v.get('category', 'Custom'),
+        'file': v.get('file', f"IndicNECorp1.0/{v.get('dir')}")
     } for k, v in LANG_MAP.items()]

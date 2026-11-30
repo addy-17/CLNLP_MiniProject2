@@ -108,7 +108,10 @@ def compute_ter(hypotheses, references):
 
 def evaluate_all_metrics(hypotheses, references):
     return {
-        "bleu": compute_bleu(hypotheses, references),
+        "bleu": compute_bleu(hypotheses, references, max_n=4),
+        "bleu_1": compute_bleu(hypotheses, references, max_n=1),
+        "bleu_2": compute_bleu(hypotheses, references, max_n=2),
+        "bleu_3": compute_bleu(hypotheses, references, max_n=3),
         "chrf": compute_chrf(hypotheses, references),
         "ter": compute_ter(hypotheses, references),
         "total_test_samples": len(hypotheses)

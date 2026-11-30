@@ -5,7 +5,7 @@ import torch
 import torch.nn as nn
 from torch.utils.data import Dataset, DataLoader
 from src.tokenizer import BPETokenizer
-from src.data_loader import load_language_pair
+from src.data_loader import load_language_pair, load_indicne_split, LANG_MAP
 from src.model import TransformerNMT
 from src.metrics import evaluate_all_metrics
 
@@ -35,10 +35,11 @@ def collate_fn(batch, pad_idx=0):
     return torch.tensor(padded_src, dtype=torch.long), torch.tensor(padded_tgt, dtype=torch.long)
 
 def train_model(
-    lang_key="karbi",
-    max_samples=1000,
-    vocab_size=600,
-    epochs=10,
+    lang_key="indic_assamese",
+    max_samples=2500,
+    max_test_samples=150,
+    vocab_size=800,
+    epochs=6,
     batch_size=32,
     lr=1e-3,
     d_model=128,
@@ -47,16 +48,27 @@ def train_model(
     num_decoder_layers=2,
     output_dir=None
 ):
-    print(f"=== Starting Training for {lang_key.upper()} (Low-Resource NMT) ===")
-    pairs = load_language_pair(lang_key, max_samples=max_samples)
-    print(f"Loaded {len(pairs)} pairs.")
+    print(f"\n=======================================================")
+    print(f"=== Starting Pipeline for {lang_key.upper()} ===")
+    print(f"=======================================================")
 
-    random.seed(42)
-    random.shuffle(pairs)
-    split_idx = int(len(pairs) * 0.85)
-    train_pairs = pairs[:split_idx]
-    val_pairs = pairs[split_idx:]
-    print(f"Train samples: {len(train_pairs)}, Validation samples: {len(val_pairs)}")
+    is_indicne = (lang_key in LANG_MAP and 'prefix' in LANG_MAP[lang_key])
+    if is_indicne:
+        print(f"Loading official train split from IndicNECorp 1.0 (limit={max_samples})...")
+        train_pairs = load_indicne_split(lang_key, split='train', max_samples=max_samples)
+        print(f"Loading official test split from IndicNECorp 1.0 (limit={max_test_samples})...")
+        test_pairs = load_indicne_split(lang_key, split='test', max_samples=max_test_samples)
+        val_pairs = test_pairs
+        print(f"Training on: {len(train_pairs)} samples | Testing on: {len(val_pairs)} unseen test samples.")
+    else:
+        pairs = load_language_pair(lang_key, max_samples=max_samples)
+        print(f"Loaded {len(pairs)} pairs.")
+        random.seed(42)
+        random.shuffle(pairs)
+        split_idx = int(len(pairs) * 0.85)
+        train_pairs = pairs[:split_idx]
+        val_pairs = pairs[split_idx:]
+        print(f"Train samples: {len(train_pairs)}, Validation samples: {len(val_pairs)}")
 
     # 1. Feature Extraction & Tokenizer Training
     print("Training source & target BPE tokenizers...")
@@ -121,7 +133,7 @@ def train_model(
     val_hyps = []
     val_refs = []
     with torch.no_grad():
-        for src_text, ref_text in val_pairs[:120]:
+        for src_text, ref_text in val_pairs[:min(len(val_pairs), 150)]:
             src_ids = torch.tensor([src_tok.encode(src_text)], device=device)
             memory, src_mask = model.encode(src_ids)
             cur_ids = [tgt_tok.sos_id]
@@ -137,7 +149,7 @@ def train_model(
             val_refs.append(ref_text)
 
     eval_scores = evaluate_all_metrics(val_hyps, val_refs)
-    print(f"Evaluation Metrics: {eval_scores}")
+    print(f"Evaluation Metrics on Test Set: {eval_scores}")
 
     # 5. Model Checkpoint & Metadata Persistence
     if not output_dir:
@@ -150,6 +162,9 @@ def train_model(
 
     config = {
         "lang_key": lang_key,
+        "dataset_source": "IndicNECorp 1.0" if is_indicne else "Category Datasets",
+        "train_samples": len(train_pairs),
+        "test_samples": len(val_hyps),
         "src_vocab_size": len(src_tok.vocab),
         "tgt_vocab_size": len(tgt_tok.vocab),
         "d_model": d_model,

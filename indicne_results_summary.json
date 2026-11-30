@@ -1,0 +1,254 @@
+{
+  "indic_assamese": {
+    "display_name": "English-Assamese",
+    "metrics": {
+      "bleu": 0.0,
+      "chrf": 10.32,
+      "ter": 100.0,
+      "total_test_samples": 150
+    },
+    "elapsed_seconds": 171.25,
+    "history": [
+      {
+        "epoch": 1,
+        "loss": 5.3849
+      },
+      {
+        "epoch": 2,
+        "loss": 4.5037
+      },
+      {
+        "epoch": 3,
+        "loss": 4.091
+      },
+      {
+        "epoch": 4,
+        "loss": 3.9029
+      },
+      {
+        "epoch": 5,
+        "loss": 3.768
+      },
+      {
+        "epoch": 6,
+        "loss": 3.6555
+      }
+    ],
+    "sample_eval": [
+      {
+        "src": "Assam children join Delhi Dynamos FC strong defender Gaurav Barai .",
+        "ref": "দিল্লী ডায়নামোছ এফ চিত যোগ দিলে অসম সন্তান শক্তিশালী ডিফেণ্ডাৰ গৌৰৱ বৰাই ।",
+        "hyp": "প্ৰতিশ্ৰী নগ্ৰুত থকা প্ৰতিৰ বাবে প্ৰতিৰ বাবে প্ৰতিৰ বাবে প্ৰতিবাদিয়া হৈছে ।"
+      },
+      {
+        "src": "I find no merits in the petition the same is accordingly dismissed .",
+        "ref": "মই আৱেদনখনত কোনো গুণাগুণ বিচাৰি নাপাওঁ সেই অনুসৰি ইয়াক খাৰিজ কৰা হৈছে ।",
+        "hyp": "মই কথা কথা কৃষ্টিৰ পৰা উত্তৰ পৰা প্রতিৰ বাবে উত্তৰ বাবে উত্তৰ বাবে উত্তৰ বাবে উত্তম ।"
+      },
+      {
+        "src": "In our opinion he took a correct view in the matter .",
+        "ref": "আমাৰ মতে তেওঁ বিষয়টোত সঠিক দৃষ্টিভংগী লৈছিল ।",
+        "hyp": "আপুনি আপুনি আপুনি আনন্দ"
+      },
+      {
+        "src": "And it was about the sixth hour , and there was a darkness over all the earth until the ninth hour .",
+        "ref": "তেতিয়া বাৰ মান বজাৰ সময় হ ল আৰু তিনি বজালৈকে গোটেইখন দেশৰ ওপৰত আন্ধাৰ হল ;",
+        "hyp": "আৰু জীৱ জা আৰু জীয়াই কথা আৰু কথা আৰু জিৱল আৰু জন্ত জিৱন ।"
+      },
+      {
+        "src": "The priority initiatives under the MoU include :",
+        "ref": "বৌদ্ধিক সম্পদৰ ক্ষেত্ৰত নিয়োজিত মানৱ সম্পদৰ সৈতে পৰস্পৰ সম্পৰ্ক স্থাপনৰ বাবে বিশেষজ্ঞৰ আদান প্ৰদান ৷",
+        "hyp": "প্ৰতিশ্ৰী নগোষ কৰা হৈছে ।"
+      }
+    ]
+  },
+  "indic_khasi": {
+    "display_name": "English-Khasi",
+    "metrics": {
+      "bleu": 1.65,
+      "chrf": 14.84,
+      "ter": 89.67,
+      "total_test_samples": 150
+    },
+    "elapsed_seconds": 124.41,
+    "history": [
+      {
+        "epoch": 1,
+        "loss": 5.0163
+      },
+      {
+        "epoch": 2,
+        "loss": 3.9474
+      },
+      {
+        "epoch": 3,
+        "loss": 3.5357
+      },
+      {
+        "epoch": 4,
+        "loss": 3.3525
+      },
+      {
+        "epoch": 5,
+        "loss": 3.2163
+      },
+      {
+        "epoch": 6,
+        "loss": 3.101
+      }
+    ],
+    "sample_eval": [
+      {
+        "src": "And even things without life giving sound , whether pipe or harp , except they give a distinction in the sounds , how shall it be known what is piped or harped ?",
+        "ref": "Shu shim nuksa ïa ki jingput jingtem ki bym don jingim kum ka tangmuri ne ka duitara — kumno phin tip ïa ka sur lymda la tem ha ki sur kiba shai ?",
+        "hyp": "Ki la ong ha phi , ‘ Ngi ba phi don ka jingstad , bad ka jingsuk , bad ka jingim jong phi , bad ka jingthuh ïa phi , bad ka jings"
+      },
+      {
+        "src": "I have therefore whereof I may glory through Jesus Christ in those things which pertain to God .",
+        "ref": "Nga lah ban sngewsarong ïa ka jingshakri jong nga ïa U Blei , lyngba U Khrist Jisu",
+        "hyp": "U Blei u la ong ha nga , Nga la ong ha nga , Nga la ong ha nga , ‘ Nga la ong ha nga , Nga la ong ha nga ."
+      },
+      {
+        "src": "But she that liveth in pleasure is dead while she liveth .",
+        "ref": "Hynrei ka riewkynthei kaba im ha ki jingsngewbha ka la lah ïap lypa , wat haba ka dang im .",
+        "hyp": "U briew uba bha ïa u ."
+      },
+      {
+        "src": "And take the helmet of salvation , and the sword of the Spirit , which is the word of God :",
+        "ref": "Bad to pdiang ïa ka jingpynim kum ka jingïada khlieh , bad ka ktien U Blei kum ka waitlam kaba U Mynsiem u ai ha phi .",
+        "hyp": "U Jisu u la ong ha u , bad u la ong ha u , bad u la ong ha u ,"
+      },
+      {
+        "src": "Now concerning the things whereof ye wrote unto me : It is good for a man not to touch a woman .",
+        "ref": "Mynta , to ngin ïa-peit ïa ki bynta kiba phi la thoh . Ka bha ïa u briew ba un ym shongkurim .",
+        "hyp": "Kane ka jingstad jong phi , bad ka jingim jong phi , hynrei phi dei ban leh ïa phi ."
+      }
+    ]
+  },
+  "indic_manipuri": {
+    "display_name": "English-Manipuri",
+    "metrics": {
+      "bleu": 0.91,
+      "chrf": 14.56,
+      "ter": 100.0,
+      "total_test_samples": 150
+    },
+    "elapsed_seconds": 136.83,
+    "history": [
+      {
+        "epoch": 1,
+        "loss": 5.4542
+      },
+      {
+        "epoch": 2,
+        "loss": 4.6126
+      },
+      {
+        "epoch": 3,
+        "loss": 4.0359
+      },
+      {
+        "epoch": 4,
+        "loss": 3.7969
+      },
+      {
+        "epoch": 5,
+        "loss": 3.6228
+      },
+      {
+        "epoch": 6,
+        "loss": 3.4805
+      }
+    ],
+    "sample_eval": [
+      {
+        "src": "he keeps sending me messages on my different accounts",
+        "ref": "মহাক্না ঐগী একাউন্টশীংদা মেসেজ লেপ্তনা থাজিলক্লে",
+        "hyp": "মসি মপ্লিকেসন অদু অঙাং পীবা ফোজবা ফোলশীং"
+      },
+      {
+        "src": "the national institute of solar energy , an autonomous institution of ministry of new and renewable energy , is the apex national skill development programme institution in the field of solar energy .",
+        "ref": "মিনিষ্ট্রি ওফ ন্যু এন্দ রিন্যুএবল এনর্জিগী ওটোনোমস ইনষ্টিট্যুসন অমা ওইরিবা নেসনেল ইনষ্টিট্যুট ওফ সোলর এনর্জি অসিনা সোলর এনর্জিগী লমদা এপেক্স নেসনেল স্কিল দিভেলপমেন্ট প্রোগ্রাম ইনষ্টিট্যুসননি ।",
+        "hyp": "মসিগী মান্নহাক্কী একার্টতা চেং , একার্টকী সেন্স , একার্টর অমসুং সেন্স অমসুং সেন্স , একার্সেন্স অমসুং"
+      },
+      {
+        "src": "Addressing a public meeting in Baghpat on the occasion , the Prime Minister expressed confidence that the entire stretch of the Delhi Meerut Expressway would be completed soon .",
+        "ref": "থৌরম অদুদা বাঘপেত্তা তিনখিবা মীয়ামদা ৱা ঙাংলদুনা প্রধান মন্ত্রীনা দিল্লী মীরুৎ এক্সপ্রেসৱে অসি অথুবা মতমদা মপুংফানা লোইশিল্লগনি হায়না থাজবা পীখি।",
+        "hyp": "প্রধান মন্ত্রীনা হায়খি , “মফোল্বাইদগী অতী , অতকী অতৈ মফোল্বাইদগী অতৈ মান্নবা অতৈ তকী খুদোং"
+      },
+      {
+        "src": "it is the reverse in bangalore method .",
+        "ref": "মসি বেঙ্গলোর মেথদগী ওন্ন-তৈনবনি ।",
+        "hyp": "মসি অদুনা থোম্নমক্তা , অঙাংশীংবু অঙাংশীংবু শোকপা"
+      },
+      {
+        "src": "raising community awareness through structured , audience specific approach",
+        "ref": "ষ্ট্রকচর , ওদিএন্স স্পেসিফিক এপ্রোচকী খুত্থাংদা কম্যুনিটি এৱারনেস হেন্না লৈহন্বা",
+        "hyp": "মহাক্না ফোল্ড , সকী সেন্সেন্সকী সব্রিসব্রিক ,"
+      }
+    ]
+  },
+  "indic_mizo": {
+    "display_name": "English-Mizo",
+    "metrics": {
+      "bleu": 1.44,
+      "chrf": 12.3,
+      "ter": 100.0,
+      "total_test_samples": 150
+    },
+    "elapsed_seconds": 139.56,
+    "history": [
+      {
+        "epoch": 1,
+        "loss": 5.2109
+      },
+      {
+        "epoch": 2,
+        "loss": 4.4041
+      },
+      {
+        "epoch": 3,
+        "loss": 3.9715
+      },
+      {
+        "epoch": 4,
+        "loss": 3.7665
+      },
+      {
+        "epoch": 5,
+        "loss": 3.615
+      },
+      {
+        "epoch": 6,
+        "loss": 3.4906
+      }
+    ],
+    "sample_eval": [
+      {
+        "src": "Before his death , what did Jesus pray in behalf of his disciples ?",
+        "ref": "Isua’n a thih hma khân a zirtîrte tân eng nge a dîlsak ?",
+        "hyp": "Engtin nge a thar a thla a , a rêng chu a tiar a ni ?"
+      },
+      {
+        "src": "To endure to the end , we must recognize that Jehovah’s wisdom is far greater than ours .",
+        "ref": "A tâwp thlenga chhel tûr chuan Jehova finna chu kan finna aiin a nasa zâwk fê tih kan pawm tûr a ni .",
+        "hyp": "Kan Pathian chu a tiang a , an lo va , a lo va , a ring lamah chuan a lo va , a lo va ."
+      },
+      {
+        "src": "Why does real love for others deter us from engaging in sexual misconduct ?",
+        "ref": "Engtin nge mi dangte hmangaihna tak tak chuan mipat hmeichhiatna lama nungchang bawlhhlawhna ata min dan theih ?",
+        "hyp": "Engtin nge i tih ?"
+      },
+      {
+        "src": "A lot of sportswear is made of very stretchable material .",
+        "ref": "infiamna thawmhnaw tamtàk hi chu puan făn tha deuh a siàm ani",
+        "hyp": "Chu chu a tilâwmkhân a , a dang a , a dawn leh a ,"
+      },
+      {
+        "src": "Our exercising wisdom will move us to do what ?",
+        "ref": "Eng ti tûrin nge finna kan hmanna chuan min chêttîr ang ?",
+        "hyp": "Engtin nge i tih ?"
+      }
+    ]
+  }
+}

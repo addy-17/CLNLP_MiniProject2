@@ -36,3 +36,7 @@ Thumbs.db
 
 # Data processed cache
 data_processed/
+
+# IndicNECorp large monolingual files (exceeds GitHub 100MB limit)
+IndicNECorp1.0/*/Monolingual/
+IndicNECorp1.0/*/monolingual/
